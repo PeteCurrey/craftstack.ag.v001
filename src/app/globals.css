@@ -1,0 +1,347 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-copper: #8B3A0F;
+  --color-copper-light: #C1551A;
+  --color-copper-dark: #5C2509;
+  --color-cream: #F5EDD3;
+  --color-cream-dark: #EAD9B5;
+  --color-ink: #0F0F0F;
+  --color-ink-light: #1a1a1a;
+  --color-slate: #3A4A6B;
+  --color-slate-light: #4D6090;
+  --color-gold: #D4AF37;
+  --color-gold-light: #E8CC5F;
+  --color-gold-dark: #A88B20;
+
+  /* Typography */
+  --font-display: var(--font-display), "Abril Fatface", serif;
+  --font-body: var(--font-body), "Merriweather", serif;
+
+  /* Spacing */
+  --container-max: 80rem;
+
+  /* Animations */
+  --animate-grain: grain 8s steps(10) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-pulse-slow: pulse-slow 3s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.6s ease-out forwards;
+
+  @keyframes grain {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    10% {
+      transform: translate(-5%, -10%);
+    }
+    20% {
+      transform: translate(-15%, 5%);
+    }
+    30% {
+      transform: translate(7%, -25%);
+    }
+    40% {
+      transform: translate(-5%, 25%);
+    }
+    50% {
+      transform: translate(-15%, 10%);
+    }
+    60% {
+      transform: translate(15%, 0%);
+    }
+    70% {
+      transform: translate(0%, 15%);
+    }
+    80% {
+      transform: translate(3%, 35%);
+    }
+    90% {
+      transform: translate(-10%, 10%);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  @keyframes pulse-slow {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.6;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+:root {
+  --background: #F5EDD3;
+  --foreground: #0F0F0F;
+  --copper: #8B3A0F;
+  --cream: #F5EDD3;
+  --ink: #0F0F0F;
+  --slate: #3A4A6B;
+  --gold: #D4AF37;
+}
+
+/* ========================
+   Base Styles
+======================== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  @apply antialiased selection:bg-copper/30 selection:text-ink;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+}
+
+/* ========================
+   Grain Texture Overlay
+======================== */
+.grain-overlay {
+  @apply fixed inset-0 z-50 pointer-events-none opacity-[0.05] mix-blend-multiply;
+  background-image: url("https://www.transparenttextures.com/patterns/p6.png");
+}
+
+/* Artisan Scrollbar */
+@layer utilities {
+  .scrollbar-artisan {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-copper) transparent;
+  }
+  
+  .scrollbar-artisan::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .scrollbar-artisan::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .scrollbar-artisan::-webkit-scrollbar-thumb {
+    background-color: theme('colors.copper');
+    border-radius: 20px;
+    border: 2px solid transparent;
+  }
+}
+
+@keyframes shaft-light {
+  0% { transform: translateX(-100%) rotate(45deg); }
+  100% { transform: translateX(200%) rotate(45deg); }
+}
+
+.shimmer-shaft {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-shaft::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(212, 175, 55, 0.1),
+    transparent
+  );
+  transform: rotate(45deg);
+  animation: shaft-light 6s infinite;
+  pointer-events: none;
+}
+
+/* ========================
+   Custom Scrollbar
+======================== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f0e6cc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8B3A0F66;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8B3A0F;
+}
+
+/* ========================
+   Utility Classes
+======================== */
+
+/* Section container */
+.section-container {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* Decorative dividers */
+.divider-copper {
+  @apply w-16 h-px bg-copper my-6;
+}
+
+.divider-gold {
+  @apply w-16 h-px bg-gold my-6;
+}
+
+/* Premium card base */
+.card-artisan {
+  @apply bg-cream border border-copper/10 rounded-sm overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-copper/10;
+}
+
+.card-dark {
+  @apply bg-ink-light border border-cream/5 rounded-sm overflow-hidden transition-all duration-300 hover:border-gold/20;
+}
+
+/* Label badge */
+.badge-copper {
+  @apply inline-flex items-center gap-1 text-xs font-medium tracking-widest uppercase px-3 py-1 rounded-sm bg-copper/10 text-copper;
+}
+
+.badge-gold {
+  @apply inline-flex items-center gap-1 text-xs font-medium tracking-widest uppercase px-3 py-1 rounded-sm bg-gold/10 text-gold-dark;
+}
+
+.badge-slate {
+  @apply inline-flex items-center gap-1 text-xs font-medium tracking-widest uppercase px-3 py-1 rounded-sm bg-slate/10 text-slate;
+}
+
+/* Rating bar */
+.rating-bar-track {
+  @apply w-full h-1.5 bg-copper/10 rounded-full overflow-hidden;
+}
+
+.rating-bar-fill {
+  @apply h-full bg-gradient-to-r from-copper to-gold rounded-full transition-all duration-700;
+}
+
+/* Editorial score circle */
+.score-circle {
+  @apply w-14 h-14 rounded-full border-2 border-gold flex items-center justify-center;
+}
+
+/* CTA Buttons */
+.btn-primary {
+  @apply inline-flex items-center gap-2 px-8 py-4 bg-copper text-cream font-medium tracking-wide uppercase text-sm rounded-sm transition-all duration-200 hover:bg-copper-light hover:shadow-lg hover:shadow-copper/20 active:scale-95;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center gap-2 px-8 py-4 bg-transparent border border-copper/30 text-copper font-medium tracking-wide uppercase text-sm rounded-sm transition-all duration-200 hover:bg-copper/5 hover:border-copper;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center gap-2 px-6 py-3 bg-transparent text-cream/70 font-medium tracking-wide uppercase text-sm rounded-sm transition-all duration-200 hover:text-cream border border-cream/10 hover:border-cream/30;
+}
+
+.btn-gold {
+  @apply inline-flex items-center gap-2 px-8 py-4 bg-gold text-ink font-medium tracking-wide uppercase text-sm rounded-sm transition-all duration-200 hover:bg-gold-light hover:shadow-lg hover:shadow-gold/20;
+}
+
+/* Certification tags */
+.cert-tag {
+  @apply text-xs tracking-wide uppercase px-2 py-0.5 border border-gold/30 text-gold/80 rounded-sm;
+}
+
+/* Gated section lock */
+.gate-blur {
+  @apply relative;
+}
+
+.gate-blur::after {
+  content: "";
+  @apply absolute inset-0 bg-gradient-to-t from-cream via-cream/80 to-transparent pointer-events-none;
+}
+
+/* Hover card lift */
+.hover-lift {
+  @apply transition-transform duration-300 hover:-translate-y-1;
+}
+
+/* Text reveal gradient */
+.text-gradient-copper {
+  @apply bg-gradient-to-r from-copper via-gold to-copper-light bg-clip-text text-transparent;
+}
+
+.text-gradient-gold {
+  @apply bg-gradient-to-r from-gold via-gold-light to-gold bg-clip-text text-transparent;
+}
+
+/* Section dark background */
+.section-dark {
+  @apply bg-ink text-cream;
+}
+
+/* Section warm background */
+.section-warm {
+  @apply bg-cream text-ink;
+}
+
+/* Section slate background */
+.section-slate {
+  @apply bg-slate text-cream;
+}
+
+/* ========================
+   Animation Helpers
+======================== */
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+/* Stagger children */
+.stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
